@@ -2,21 +2,28 @@
 
 Thank you for your interest in contributing.
 
-This organization provides small, self-contained **training repositories**
-that pair a model architecture with a corpus.
+## Ways to Contribute
 
-## Adding a New Training Repository or Corpus
+- **Report a problem.** If an instruction did not work,
+  open an issue in that repository.
+  Include your operating system (Windows, macOS, or Linux),
+  the step you were on, and the exact message you saw.
+  A screenshot helps.
+- **Suggest an improvement.** Open an issue describing
+  what was unclear and what would have helped.
+- **Fix something small.** Typos, broken links, and outdated
+  commands can go straight to a pull request.
 
-To contribute:
+## Before a Larger Change
 
-- a new corpus, or
-- a new training repository using an existing architecture,
-
-please review the documentation and standards in the relevant associated repository.
+Open an issue first to discuss it.
+Guides are written for beginners,
+so changes should keep instructions short, explicit, and tested
+on each operating system they cover.
 
 ## Participating
 
-- Follow the project Code of Conduct.
+- Follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 - Keep contributions focused on clarity and shared value.
 
 If you are unsure where a contribution belongs,

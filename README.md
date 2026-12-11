@@ -1,6 +1,5 @@
 # pup-pack (.github repo)
 
-[![Version](https://img.shields.io/badge/version-v0.2.2-blue)](https://github.com/pup-pack/.github/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/license/MIT)
 [![Check Links](https://github.com/pup-pack/.github/actions/workflows/links.yml/badge.svg)](https://github.com/pup-pack/.github/actions/workflows/links.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-brightgreen.svg)](https://github.com/pup-pack/.github/security)
@@ -19,7 +18,7 @@ the org that doesn't provide its own.
 ## Repository Contents
 
 - `profile/README.md` - public landing page shown at `github.com/pup-pack`
-- `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY-POLICY.md` - org-wide community health defaults
+- `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` - org-wide community health defaults
 - `.github/dependabot.yml` - org default Dependabot configuration
 - baseline config (`.editorconfig`, `.gitattributes`, `.gitignore`, linting) synced from [templates](https://github.com/pup-pack/templates)
 
@@ -30,7 +29,7 @@ same as all repositories in the fleet:
 
 ```shell
 # dry run: show what would change
-uvx pup-up
+uvx pup-up@latest
 
 # view differences
 uvx pup-up --diff
@@ -44,7 +43,7 @@ uvx pup-up --write
 ```shell
 npx markdownlint-cli2 --fix
 
-git add -A
+git add .
 git commit -m "update"
 git push -u origin main
 ```
