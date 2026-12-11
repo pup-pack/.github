@@ -71,10 +71,3 @@ the reason for each decision lives in the associated file.
 Repository structure and the layered file conventions are defined in
 [templates](https://github.com/pup-pack/templates).
 
-## Annotations
-
-[.annotations/annotations.md](./.annotations/annotations.md)
-
-## License
-
-[MIT](https://opensource.org/license/MIT)
