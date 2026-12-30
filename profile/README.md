@@ -7,6 +7,8 @@ alt="pup logo" width="110">
 > An opinionated collection of tools for maintaining individual repositories
 > and managing repository fleets.
 
+## Purpose
+
 The **PUP** tools keep a fleet of repositories UP-to-date
 on a shared professional standard:
 syncing infrastructure files, checking structure,

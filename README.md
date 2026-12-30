@@ -10,6 +10,10 @@ alt="pup logo" width="110">
 
 > Organization defaults and profile for the **pup-pack** GitHub organization.
 
+Part of the PUP Pack (Professional Upkeep of Projects).
+
+## Purpose
+
 This is the organization's special `.github` repository.
 It holds the public org profile and the
 community-health files GitHub applies across every repo in
