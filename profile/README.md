@@ -62,40 +62,64 @@ that precedes it.
 
 ## Use The Command Line Tools
 
-Run a tool from inside a target repository.
-All commands default to a dry run if no flags are provided.
-Except for `repo-census`,
-no changes are made unless the user provides a flag,
-such as `--write` or `--delete`.
-
-| Command                       | What happens                                   |
-| ----------------------------- | ---------------------------------------------- |
-| `uvx pup-up`                  | Show what infrastructure files would change    |
-| `uvx pup-up --diff`           | Show the exact line-by-line changes            |
-| `uvx pup-up --write`          | Apply the changes (**destructive**)            |
-| `uvx pup-down`                | Report infrastructure changes for templates    |
-| `uvx pup-check`               | Report structure and configuration issues      |
-| `uvx pup-clean`               | Show what generated artifacts would be removed |
-| `uvx pup-clean --delete`      | Remove them (**destructive**)                  |
-| `uvx repo-census`             | Observe the current repository                 |
-| `uvx repo-census --recursive` | Discover and observe repositories recursively  |
-| `uvx pup-check --recursive`   | Check every repository under the folder        |
-| `uvx pup-clean --recursive`   | Show removable artifacts in every repository   |
-| `uvx repo-census collect`     | Save GitHub activity and traffic to a database |
-| `uvx repo-census report`      | Create a report from the saved data            |
+The commands that change repository files default to a dry run.
+Nothing is changed unless you provide `--write` or `--delete`.
 
 Add `@latest` to any command to force the newest published version
 (e.g. `uvx pup-up@latest`).
 
+### One Repository
+
+Run from inside the repository.
+
+| Command                  | What happens                                   |
+| ------------------------ | ---------------------------------------------- |
+| `uvx pup-up`             | Show what infrastructure files would change    |
+| `uvx pup-up --diff`      | Show the exact line-by-line changes            |
+| `uvx pup-up --write`     | Apply the changes (**destructive**)            |
+| `uvx pup-down`           | Report infrastructure changes for templates    |
+| `uvx pup-check`          | Report structure and configuration issues      |
+| `uvx pup-clean`          | Show what generated artifacts would be removed |
+| `uvx pup-clean --delete` | Remove them (**destructive**)                  |
+| `uvx repo-census`        | Observe the repository                         |
+
+### Repository Fleet
+
+Run from the folder that contains the repositories.
+
+| Command                              | What happens                                   |
+| ------------------------------------ | ---------------------------------------------- |
+| `uvx pup-check --recursive`          | Check every repository                         |
+| `uvx pup-clean --recursive`          | Show removable artifacts in every repository   |
+| `uvx pup-clean --recursive --delete` | Remove them from every one (**destructive**)   |
+| `uvx repo-census --recursive`        | Observe every repository                       |
+
+### GitHub History
+
+Run from the folder where you keep the census.
+These commands use the GitHub API, so the repositories don't need to be on your computer.
+Collecting requires a `GITHUB_TOKEN`.
+
+| Command                   | What happens                                         |
+| ------------------------- | ---------------------------------------------------- |
+| `uvx repo-census collect` | Save activity, traffic, and open pull requests       |
+| `uvx repo-census report`  | Create a report from the saved data                  |
+
 ## Safety
 
-- Dry run is the default for every tool.
-- Only explicitly managed files are changed.
-- `--write` / `--delete` are required to modify anything.
-- Selected paths must be safe, repository-relative, and managed.
-- `repo-census` only reads from GitHub. Its `collect` command saves a local
-  database, which can include private repository names.
-  Keep it out of public repositories.
+**Dry run** is the default for every command that changes repository files.
+
+Only explicitly managed files are changed.
+`--write` / `--delete` are required to modify anything.
+
+Selected paths must be safe, repository-relative, and managed.
+
+`repo-census` only reads from GitHub.
+
+CAUTION: The `repo-census` `collect` command saves a local database,
+which can include private repository names.
+Keep the local database out of public repositories,
+e.g. add it to `.gitignore`.
 
 ## Conventions
 
