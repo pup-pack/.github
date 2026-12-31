@@ -66,3 +66,8 @@ Repository structure and the layered file conventions are defined in
 ## License
 
 [MIT](./LICENSE)
+
+## PUP Pack
+
+This organization repository is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).
