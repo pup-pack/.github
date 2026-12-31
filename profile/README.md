@@ -16,9 +16,10 @@ cleaning up generated content, and
 observing activity over time.
 
 Each command-line tool runs with **no install** via `uvx`.
-Most use dry run is the default;
-except for running a repo-census,
-nothing is changed without an explicit flag.
+Dry run is the default for most,
+so nothing is changed without an explicit flag.
+The exceptions are `pup-sit`, which changes files when you run it,
+and `repo-census`, which saves its results.
 
 ## The Pack
 
@@ -28,10 +29,23 @@ nothing is changed without an explicit flag.
 | [pup-down](https://github.com/pup-pack/pup-down)       | [PyPI](https://pypi.org/project/pup-down/)    | Reports repo infrastructure changes that may belong in canonical templates |
 | [pup-check](https://github.com/pup-pack/pup-check)     | [PyPI](https://pypi.org/project/pup-check/)   | Checks repo structure and configuration for consistency                    |
 | [pup-clean](https://github.com/pup-pack/pup-clean)     | [PyPI](https://pypi.org/project/pup-clean/)   | Cleans repo by removing generated artifacts                                |
+| [pup-sit](https://github.com/pup-pack/pup-sit)         | [PyPI](https://pypi.org/project/pup-sit/)     | Gets a Python project ready to push or release                             |
+| [pup-shape](https://github.com/pup-pack/pup-shape)     | [PyPI](https://pypi.org/project/pup-shape/)   | Shows how a project is organized                                           |
 | [repo-census](https://github.com/pup-pack/repo-census) | [PyPI](https://pypi.org/project/repo-census/) | Observes Git repositories and collects historical GitHub repository data   |
 | [pup-core](https://github.com/pup-pack/pup-core)       | [PyPI](https://pypi.org/project/pup-core/)    | Shared inspection, metadata, and path-safety primitives (library)          |
 
+### GitHub Actions
+
+| Action                                                       | Marketplace                                                              | Purpose                                        |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------------- |
+| [link-checker](https://github.com/pup-pack/link-checker)     | [Marketplace](https://github.com/marketplace/actions/pup-link-checker)   | Checks links in Markdown, HTML, and YAML files |
+| [sbom-generator](https://github.com/pup-pack/sbom-generator) | [Marketplace](https://github.com/marketplace/actions/pup-sbom-generator) | Generates Software Bills of Materials (SBOMs)  |
+
+### Templates
+
 Default Templates: [pup-pack/templates](https://github.com/pup-pack/templates)
+
+What each template does: [Template Reference](https://github.com/pup-pack/templates/blob/main/REFERENCE.md)
 
 ## Software Engineering Philosophy
 
@@ -64,7 +78,7 @@ that precedes it.
 
 ## Use The Command Line Tools
 
-The commands that change repository files default to a dry run.
+Except for `pup-sit`, the commands that change repository files default to a dry run.
 Nothing is changed unless you provide `--write` or `--delete`.
 
 Add `@latest` to any command to force the newest published version
@@ -83,6 +97,8 @@ Run from inside the repository.
 | `uvx pup-check`          | Report structure and configuration issues      |
 | `uvx pup-clean`          | Show what generated artifacts would be removed |
 | `uvx pup-clean --delete` | Remove them (**destructive**)                  |
+| `uvx pup-sit`            | Clean, update, check, test, and stage changes  |
+| `uvx pup-shape`          | Show how the project is organized              |
 | `uvx repo-census`        | Observe the repository                         |
 
 ### Repository Fleet
@@ -109,10 +125,15 @@ Collecting requires a `GITHUB_TOKEN`.
 
 ## Safety
 
-**Dry run** is the default for every command that changes repository files.
+**Dry run** is the default for every command that changes repository files,
+except `pup-sit`.
 
-Only explicitly managed files are changed.
-`--write` / `--delete` are required to modify anything.
+`pup-sit` deletes disposable files, updates dependencies and tool versions,
+and stages the changes. It never commits or pushes.
+Review all changes before committing.
+
+For the other commands, only explicitly managed files are changed,
+and `--write` / `--delete` are required to modify anything.
 
 Selected paths must be safe, repository-relative, and managed.
 
