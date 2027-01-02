@@ -151,14 +151,9 @@ the reason for each decision lives in the associated file.
 Repository structure and the layered file conventions are defined in
 [templates](https://github.com/pup-pack/templates).
 
-## Interactive Project Explainer
+## Silent Helpers
 
-The
-[Professional Python Project Explainer](https://github.com/pup-pack/professional-python-project-explainer)
-is a browser-based Marimo app for exploring common files and folders
-in professional Python repositories.
+Professional projects have many files that help without drawing attention.
 
-It fetches the selected repository **structure** live from GitHub
-and explains the purpose and rationale for common project contents.
-
-[Open the Professional Python Project Explainer](https://pup-pack.github.io/professional-python-project-explainer/)
+[Silent Helpers](https://github.com/pup-pack/templates/blob/main/docs/silent-helpers.md)
+shows which files help with what, and why professionals use them.
