@@ -105,12 +105,12 @@ Run from inside the repository.
 
 Run from the folder that contains the repositories.
 
-| Command                              | What happens                                   |
-| ------------------------------------ | ---------------------------------------------- |
-| `uvx pup-check --recursive`          | Check every repository                         |
-| `uvx pup-clean --recursive`          | Show removable artifacts in every repository   |
-| `uvx pup-clean --recursive --delete` | Remove them from every one (**destructive**)   |
-| `uvx repo-census --recursive`        | Observe every repository                       |
+| Command                              | What happens                                 |
+| ------------------------------------ | -------------------------------------------- |
+| `uvx pup-check --recursive`          | Check every repository                       |
+| `uvx pup-clean --recursive`          | Show removable artifacts in every repository |
+| `uvx pup-clean --recursive --delete` | Remove them from every one (**destructive**) |
+| `uvx repo-census --recursive`        | Observe every repository                     |
 
 ### GitHub History
 
@@ -118,10 +118,10 @@ Run from the folder where you keep the census.
 These commands use the GitHub API, so the repositories don't need to be on your computer.
 Collecting requires a `GITHUB_TOKEN`.
 
-| Command                   | What happens                                         |
-| ------------------------- | ---------------------------------------------------- |
-| `uvx repo-census collect` | Save activity, traffic, and open pull requests       |
-| `uvx repo-census report`  | Create a report from the saved data                  |
+| Command                   | What happens                                   |
+| ------------------------- | ---------------------------------------------- |
+| `uvx repo-census collect` | Save activity, traffic, and open pull requests |
+| `uvx repo-census report`  | Create a report from the saved data            |
 
 ## Safety
 
